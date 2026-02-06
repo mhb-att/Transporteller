@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getDepartures, StopPlaceWithDepartures, Departure } from '../api/entur';
+import { getDepartures, StopPlaceWithDepartures } from '../api/entur';
 import { StopPlace } from '../api/entur';
 import { TransportMode } from './TransportFilter';
 
@@ -75,8 +75,8 @@ function DepartureCard({ departure, quayName, isFirst, isSecond, currentTime }: 
   // Parse time string to extract parentheses content
   const renderTime = () => {
     if (isTimeFormat) {
-      // Pure hh:mm format - make it red
-      return <span className="text-red-600">{time}</span>;
+      // Pure hh:mm format - make it blue
+      return <span className="text-blue-600">{time}</span>;
     } else if (time.includes('(') && time.includes(')')) {
       // Relative time with parentheses - extract and color separately
       const match = time.match(/^(.+?)\s*\((.+?)\)$/);
@@ -84,16 +84,16 @@ function DepartureCard({ departure, quayName, isFirst, isSecond, currentTime }: 
         const [, relativePart, timePart] = match;
         return (
           <>
-            <span className="text-blue-600">{relativePart} </span>
-            <span className="text-blue-600">(</span>
-            <span className="text-red-600">{timePart}</span>
-            <span className="text-blue-600">)</span>
+            <span className="text-red-600">{relativePart} </span>
+            <span className="text-red-600">(</span>
+            <span className="text-blue-600">{timePart}</span>
+            <span className="text-red-600">)</span>
           </>
         );
       }
     }
-    // Fallback - keep blue
-    return <span className="text-blue-600">{time}</span>;
+    // Fallback - relative time text in red
+    return <span className="text-red-600">{time}</span>;
   };
 
   return (
@@ -112,14 +112,7 @@ function DepartureCard({ departure, quayName, isFirst, isSecond, currentTime }: 
       </div>
       <div className="text-right">
         <div className="text-2xl font-bold">
-          {isSecond ? (
-            <>
-              <span className="text-blue-600">Neste: </span>
-              {renderTime()}
-            </>
-          ) : (
-            renderTime()
-          )}
+          {renderTime()}
         </div>
       </div>
     </div>

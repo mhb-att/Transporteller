@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 export type TransportMode = 'bus' | 'tram' | 'metro' | 'rail';
 
 interface TransportFilterProps {
