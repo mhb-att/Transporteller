@@ -62,7 +62,7 @@ function getTransportIcon(mode: string): string {
   }
 }
 
-function DepartureCard({ departure, quayName, isFirst, isSecond, currentTime }: { departure: any; quayName?: string; isFirst?: boolean; isSecond?: boolean; currentTime?: Date }) {
+function DepartureCard({ departure, quayName, isFirst, currentTime }: { departure: any; quayName?: string; isFirst?: boolean; currentTime?: Date }) {
   const line = departure.serviceJourney.journeyPattern.line;
   const icon = getTransportIcon(line.transportMode);
   const lineNumber = line.publicCode || line.name;
@@ -227,7 +227,7 @@ export default function DeparturesDisplay({ station, transportModes }: Departure
             )}
             <div className="space-y-3">
               {quay.estimatedCalls.slice(0, 2).map((call: any, index: number) => (
-                <DepartureCard key={`${quay.id}-${index}`} departure={call} quayName={quay.name} isFirst={index === 0} isSecond={index === 1} currentTime={currentTime} />
+                <DepartureCard key={`${quay.id}-${index}`} departure={call} quayName={quay.name} isFirst={index === 0} currentTime={currentTime} />
               ))}
             </div>
           </div>

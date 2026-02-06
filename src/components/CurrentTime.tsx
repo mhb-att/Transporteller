@@ -25,8 +25,8 @@ export default function CurrentTime() {
   });
 
   return (
-    <div className="text-center mb-8">
-      <div className="text-5xl font-bold text-gray-900 mb-2">{timeString}</div>
+    <div className="text-center mb-4">
+      <div className="text-5xl font-bold text-gray-900 mb-1">{timeString}</div>
       <div className="text-lg text-gray-600 capitalize">{dateString}</div>
     </div>
   );

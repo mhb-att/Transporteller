@@ -54,9 +54,9 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      <div className="container mx-auto px-4 py-8">
-        <header className="text-center mb-8">
-          <h1 className="text-5xl font-bold text-gray-900 mb-2">
+      <div className="container mx-auto px-4 py-4">
+        <header className="text-center mb-4">
+          <h1 className="text-5xl font-bold text-gray-900 mb-1">
             TransporTeller
           </h1>
           <p className="text-xl text-gray-600">
@@ -66,7 +66,7 @@ function App() {
 
         <CurrentTime />
 
-        <div className="mb-8">
+        <div className="mb-6">
           <StationSearch
             onSelectStation={setSelectedStation}
             selectedStation={selectedStation}
