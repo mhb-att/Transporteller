@@ -1,6 +1,6 @@
 # TransporTeller
 
-A real-time public transportation app for Oslo, showing the next 3 departures in both directions for any station.
+A real-time public transportation app for Norway, showing the next 2 departures in both directions for any station.
 
 ## Features
 

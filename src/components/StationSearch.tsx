@@ -94,7 +94,7 @@ export default function StationSearch({ onSelectStation, selectedStation }: Stat
           onFocus={() => {
             if (suggestions.length > 0) setIsOpen(true);
           }}
-          placeholder="Søk etter stoppested i Oslo..."
+          placeholder="Søk etter stoppested i Norge..."
           className="w-full px-4 py-3 pl-12 text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"
         />
         <svg
